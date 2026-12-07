@@ -1,0 +1,34 @@
+# =====================================================
+# .gitignore-Vorlage für Webseiten (HTML, CSS, JavaScript)
+# =====================================================
+# --- Betriebssystem ---
+.DS_Store
+Thumbs.db
+desktop.ini
+# --- Editoren und Entwicklungsumgebungen ---
+.idea/
+.vscode/
+*.swp
+*~
+# --- Node.js / npm (nur wenn Build-Werkzeuge genutzt werden) ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+# --- Build-Ausgaben ---
+# Achtung: Nur ignorieren, wenn GitHub Pages NICHT aus diesen Ordnern veröffentlicht!
+# dist/
+# build/
+# --- Sass / CSS-Präprozessoren ---
+.sass-cache/
+*.css.map
+# --- Geheimnisse und lokale Einstellungen ---
+.env
+.env.*
+!.env.example
+# --- Logs, Zwischenspeicher, Temporäres ---
+*.log
+*.tmp
+.cache/
+# --- Eigene Arbeitsdateien ---
+entwurf/
+*.psd
