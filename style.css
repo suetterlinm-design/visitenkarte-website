@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
 
-  --bg: #0e1a2f;
-  --bg-karte: #2b2b30;
+  --bg: #fff7ec;
+  --bg-karte: #fffff;
   --text: #262626;
   --text-leise: #4a4a4a;
   --titel: #6a2c91;
@@ -12,7 +12,7 @@
   --menue-hover: #c2410c;
   --menue-aktiv: #6a2c91;
   --rahmen: #6b6b6b;
-  --linie: #45454d;
+  --linie: #e3d5c3;
   --fokus: #1d4ed8;
   --fehler: #b00020;
   --erfolg: #1b6e2f;
@@ -23,8 +23,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #16141c;
-  --bg-karte: #211e2b;
+  --bg: #0e1a2f;
+  --bg-karte: #2b2b30;
   --text: #ececec;
   --text-leise: #c9c9d1;
   --titel: #d6b3ff;
@@ -34,7 +34,7 @@
   --menue-hover: #ffb454;
   --menue-aktiv: #d6b3ff;
   --rahmen: #9a96a8;
-  --linie: #3a3548;
+  --linie: #45454d;
   --fokus: #ffd166;
   --fehler: #ff8a8a;
   --erfolg: #7ee08f;
