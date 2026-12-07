@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
 
-  --bg: #fff7ec;
-  --bg-karte: #ffffff;
+  --bg: #0e1a2f;
+  --bg-karte: #2b2b30;
   --text: #262626;
   --text-leise: #4a4a4a;
   --titel: #6a2c91;
@@ -12,7 +12,7 @@
   --menue-hover: #c2410c;
   --menue-aktiv: #6a2c91;
   --rahmen: #6b6b6b;
-  --linie: #e3d5c3;
+  --linie: #45454d;
   --fokus: #1d4ed8;
   --fehler: #b00020;
   --erfolg: #1b6e2f;
