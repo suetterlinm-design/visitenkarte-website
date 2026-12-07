@@ -1,0 +1,486 @@
+:root {
+  color-scheme: light;
+
+  --bg: #fff7ec;
+  --bg-karte: #ffffff;
+  --text: #262626;
+  --text-leise: #4a4a4a;
+  --titel: #6a2c91;
+  --unterschrift: #c2410c;
+  --link: #0b5cad;
+  --menue: #333333;
+  --menue-hover: #c2410c;
+  --menue-aktiv: #6a2c91;
+  --rahmen: #6b6b6b;
+  --linie: #e3d5c3;
+  --fokus: #1d4ed8;
+  --fehler: #b00020;
+  --erfolg: #1b6e2f;
+  --knopf-bg: #6a2c91;
+  --knopf-text: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #16141c;
+  --bg-karte: #211e2b;
+  --text: #ececec;
+  --text-leise: #c9c9d1;
+  --titel: #d6b3ff;
+  --unterschrift: #ffb454;
+  --link: #8ab4ff;
+  --menue: #e6e6e6;
+  --menue-hover: #ffb454;
+  --menue-aktiv: #d6b3ff;
+  --rahmen: #9a96a8;
+  --linie: #3a3548;
+  --fokus: #ffd166;
+  --fehler: #ff8a8a;
+  --erfolg: #7ee08f;
+  --knopf-bg: #d6b3ff;
+  --knopf-text: #1a1424;
+}
+
+/* Hoher Kontrast, hell: schwarz auf weiß */
+:root[data-kontrast="hoch"] {
+  --bg: #ffffff;
+  --bg-karte: #ffffff;
+  --text: #000000;
+  --text-leise: #000000;
+  --titel: #000000;
+  --unterschrift: #000000;
+  --link: #0000b3;
+  --menue: #000000;
+  --menue-hover: #b00000;
+  --menue-aktiv: #0000b3;
+  --rahmen: #000000;
+  --linie: #000000;
+  --fokus: #0000ff;
+  --fehler: #a00000;
+  --erfolg: #005a00;
+  --knopf-bg: #000000;
+  --knopf-text: #ffffff;
+}
+
+/* Hoher Kontrast, dunkel: weiß/gelb auf schwarz */
+:root[data-theme="dark"][data-kontrast="hoch"] {
+  --bg: #000000;
+  --bg-karte: #000000;
+  --text: #ffffff;
+  --text-leise: #ffffff;
+  --titel: #ffff00;
+  --unterschrift: #ffff00;
+  --link: #99ddff;
+  --menue: #ffffff;
+  --menue-hover: #00ffff;
+  --menue-aktiv: #ffff00;
+  --rahmen: #ffffff;
+  --linie: #ffffff;
+  --fokus: #00ffff;
+  --fehler: #ff9999;
+  --erfolg: #66ff66;
+  --knopf-bg: #ffff00;
+  --knopf-text: #000000;
+}
+
+:root[data-kontrast="hoch"] .inhalt {
+  border-width: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Schriftgröße
+   Alle Größen im Stylesheet sind in rem angegeben. Ändert sich die
+   Grundgröße hier, wächst die ganze Seite mit. Die Stufe (0 bis 4)
+   setzt script.js über die A-/A+-Schaltflächen.
+   --------------------------------------------------------------------- */
+
+html                    { font-size: 100%; }
+html[data-schrift="1"]  { font-size: 115%; }
+html[data-schrift="2"]  { font-size: 130%; }
+html[data-schrift="3"]  { font-size: 150%; }
+html[data-schrift="4"]  { font-size: 175%; }
+
+
+/* ---------------------------------------------------------------------
+   3. Grundeinstellungen
+   --------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--link);
+}
+
+:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+}
+
+/* Gemeinsame Breite und Zentrierung für Kopf, Inhalt und Footer */
+.kopf,
+.inhalt,
+.fuss {
+  width: min(100% - 2rem, 54rem);
+  margin-inline: auto;
+}
+
+/* Link "Zum Inhalt springen" (nur bei Tastaturbedienung sichtbar) */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -5rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  color: var(--knopf-text);
+  background: var(--knopf-bg);
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. Kopfbereich, Titel und Menü
+   --------------------------------------------------------------------- */
+
+.kopf {
+  padding-top: 1rem;
+}
+
+.seitentitel {
+  margin: 0.5rem 0 1rem;
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-style: italic;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.seitentitel a {
+  color: var(--titel);
+  text-decoration: none;
+}
+
+.seitentitel a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.15em;
+}
+
+.menue ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menue a {
+  /* Grundzustand */
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  color: var(--menue);
+  font-weight: 400;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0.5rem 0.5rem 0 0;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+/* Unsichtbare Kopie des Linktextes in Fettschrift. Sie reserviert die
+   Breite, damit das Menü beim Fettwerden nicht hin und her springt.
+   Dafür braucht jeder Menülink das Attribut data-text mit seinem Text. */
+.menue a::after {
+  content: attr(data-text);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  user-select: none;
+  font-weight: 700;
+}
+
+/* Aktuelle Seite */
+.menue a[aria-current="page"] {
+  color: var(--menue-aktiv);
+  font-weight: 700;
+  border-bottom-color: var(--menue-aktiv);
+}
+
+/* Maus darüber (Farbe und Schriftstärke ändern sich) */
+.menue a:hover {
+  color: var(--menue-hover);
+  font-weight: 700;
+  border-bottom-color: var(--menue-hover);
+}
+
+/* Beim Anklicken (gedrückt halten) */
+.menue a:active {
+  color: var(--menue-aktiv);
+  font-weight: 700;
+  border-bottom-color: var(--menue-aktiv);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. Inhalt und Footer
+   --------------------------------------------------------------------- */
+
+.inhalt {
+  flex: 1;
+  margin-block: 1rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--bg-karte);
+  border: 1px solid var(--linie);
+  border-radius: 1rem;
+}
+
+/* Zwischenüberschriften: Fließtext-Schrift, etwas größer und fett */
+.inhalt h2 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.inhalt h2:first-child {
+  margin-top: 0;
+}
+
+.inhalt p {
+  margin: 0.5rem 0 1rem;
+}
+
+.inhalt ul {
+  margin: 0.25rem 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.inhalt li + li {
+  margin-top: 0.35rem;
+}
+
+.fuss {
+  padding: 0.5rem 0 1.5rem;
+  color: var(--text-leise);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+.fuss p {
+  margin: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. Startseite (alles zentriert)
+   --------------------------------------------------------------------- */
+
+.start {
+  text-align: center;
+}
+
+.portrait {
+  display: block;
+  width: 130%;
+  max-width: 22rem;
+  height: auto;
+  margin: 1rem auto;
+  border-radius: 1rem;
+}
+
+.unterschrift {
+  margin: 0.25rem 0 0.75rem;
+  font-family: "Zapfino", cursive;
+  font-style: italic;
+  font-size: clamp(2.25rem, 8vw, 2.8rem);
+  line-height: 3.5;
+  color: var(--unterschrift);
+}
+
+.start h2 {
+  font-size: 2rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. Werkzeugleiste (wird von script.js oben im Kopfbereich eingefügt)
+   --------------------------------------------------------------------- */
+
+.werkzeugleiste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.werkzeugleiste button {
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--bg-karte);
+  border: 2px solid var(--rahmen);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.werkzeugleiste button:hover:not([aria-pressed="true"]):not([aria-disabled="true"]) {
+  color: var(--menue-hover);
+  border-color: var(--menue-hover);
+}
+
+/* Eingeschalteter Schalter (Kontrast, Dark Mode) */
+.werkzeugleiste button[aria-pressed="true"] {
+  color: var(--knopf-text);
+  background: var(--knopf-bg);
+  border-color: var(--knopf-bg);
+}
+
+/* Schaltfläche am Limit (kleinste bzw. größte Schriftstufe) */
+.werkzeugleiste button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. Kontaktformular (wird von script.js eingefügt)
+   --------------------------------------------------------------------- */
+
+.formular {
+  margin-top: 0.5rem;
+}
+
+.formular-hinweis {
+  margin: 0 0 1rem;
+  color: var(--text-leise);
+  font-size: 0.95rem;
+}
+
+.feld {
+  margin-bottom: 1rem;
+}
+
+.feld label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.feld input,
+.feld textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--rahmen);
+  border-radius: 0.5rem;
+}
+
+.feld textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.feld [aria-invalid="true"] {
+  border-color: var(--fehler);
+}
+
+.fehler {
+  margin: 0.25rem 0 0;
+  color: var(--fehler);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.fehler:empty {
+  display: none;
+}
+
+.zaehler {
+  margin: 0.25rem 0 0;
+  color: var(--text-leise);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.senden {
+  padding: 0.6rem 1.4rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--knopf-text);
+  background: var(--knopf-bg);
+  border: 2px solid var(--knopf-bg);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.senden:hover {
+  text-decoration: underline;
+  filter: brightness(1.12);
+}
+
+.formular-status {
+  margin: 1rem 0 0;
+  color: var(--erfolg);
+  font-weight: 700;
+}
+
+.formular-status.fehlerhaft {
+  color: var(--fehler);
+}
+
+.formular-status:empty {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. Rücksicht auf Nutzer-Einstellungen
+   --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .inhalt {
+    padding: 1.25rem 1rem;
+  }
+
+  .werkzeugleiste {
+    justify-content: center;
+  }
+}
