@@ -291,8 +291,8 @@ a {
   text-align: right;
 }
 
-.fuss p {
-  margin: 0;
+.fuss p + p {
+  margin-top: 0.25rem;
 }
 
 

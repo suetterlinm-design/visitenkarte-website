@@ -182,6 +182,9 @@
           '<p class="fehler" id="f-nachricht-fehler"></p>' +
         '</div>' +
 
+        '<p class="formular-hinweis">Hinweise zur Verarbeitung Ihrer Angaben finden Sie in der ' +
+          '<a href="datenschutz.html">Datenschutzerklärung</a>.</p>' +
+
         '<button type="submit" class="senden">Nachricht senden</button>' +
         '<p class="formular-status" role="status" aria-live="polite"></p>' +
       '</form>';
